@@ -1,0 +1,1336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mission 12 — Evangelism & Missio Dei (EN/KR)</title>
+  <style>
+    :root{
+      --bg:#0b0f14; --card:#121923; --muted:#92a3b7; --text:#e7eef7;
+      --line:rgba(255,255,255,.10); --accent:#6ee7ff; --accent2:#a78bfa;
+      --ok:#7CFCB2; --warn:#ffd38a; --bad:#ff8aa3;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background: radial-gradient(1200px 800px at 10% 0%, rgba(110,231,255,.12), transparent 60%),
+                  radial-gradient(1000px 700px at 95% 10%, rgba(167,139,250,.12), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1100px; margin:0 auto; padding:22px}
+    header{
+      display:flex; gap:14px; align-items:flex-start; justify-content:space-between;
+      border:1px solid var(--line); background: rgba(18,25,35,.72);
+      backdrop-filter: blur(10px);
+      padding:16px 16px 14px; border-radius:16px;
+    }
+    .title h1{margin:0; font-size:18px; letter-spacing:.2px}
+    .title .sub{color:var(--muted); font-size:13px; margin-top:4px}
+    .controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+    .pill{
+      border:1px solid var(--line); background: rgba(255,255,255,.04);
+      color:var(--text); padding:8px 10px; border-radius:999px; font-size:13px;
+      display:flex; gap:8px; align-items:center;
+    }
+    .btn{
+      cursor:pointer; border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      color:var(--text); padding:9px 11px; border-radius:12px; font-size:13px;
+    }
+    .btn:hover{border-color: rgba(110,231,255,.38)}
+    .btn.primary{
+      border-color: rgba(110,231,255,.42);
+      box-shadow: 0 0 0 2px rgba(110,231,255,.08) inset;
+    }
+    nav{
+      margin-top:14px;
+      display:flex; gap:8px; flex-wrap:wrap;
+    }
+    .tab{
+      cursor:pointer; border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text); padding:10px 12px; border-radius:12px; font-size:13px;
+    }
+    .tab[aria-selected="true"]{
+      border-color: rgba(110,231,255,.45);
+      background: rgba(110,231,255,.08);
+    }
+    main{margin-top:14px; display:grid; grid-template-columns: 1.25fr .75fr; gap:14px}
+    @media (max-width: 980px){ main{grid-template-columns:1fr} }
+
+    .card{
+      border:1px solid var(--line);
+      background: rgba(18,25,35,.72);
+      backdrop-filter: blur(10px);
+      border-radius:16px;
+      padding:14px;
+    }
+    .card h2{margin:0 0 10px; font-size:15px}
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+    .hr{height:1px; background: var(--line); margin:12px 0}
+    details{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius:14px;
+      padding:10px 12px;
+      margin:10px 0;
+    }
+    summary{cursor:pointer; font-weight:650}
+    .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    @media (max-width: 720px){ .grid2{grid-template-columns:1fr} }
+
+    .kpi{display:flex; gap:10px; flex-wrap:wrap}
+    .kpi .chip{
+      border:1px solid var(--line); border-radius:999px; padding:6px 10px;
+      background: rgba(255,255,255,.03); font-size:12px; color:var(--muted)
+    }
+
+    /* Explore: model cards */
+    .models{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+    @media (max-width: 880px){ .models{grid-template-columns:1fr} }
+    .model{
+      cursor:pointer;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px;
+      background: rgba(255,255,255,.03);
+      min-height: 120px;
+    }
+    .model:hover{border-color: rgba(167,139,250,.45)}
+    .model .name{font-weight:750}
+    .model .meta{color:var(--muted); font-size:12px; margin-top:2px}
+    .model .reveal{margin-top:10px; display:none}
+    .model.active{border-color: rgba(110,231,255,.45); background: rgba(110,231,255,.06)}
+    .model.active .reveal{display:block}
+
+    /* Quiz */
+    .q{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius:16px;
+      padding:12px;
+      margin:10px 0;
+    }
+    .q h3{margin:0 0 8px; font-size:14px}
+    .opts{display:grid; gap:8px; margin-top:8px}
+    .opt{
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:9px 10px;
+      background: rgba(0,0,0,.10);
+      cursor:pointer;
+      font-size:13px;
+    }
+    .opt:hover{border-color: rgba(110,231,255,.35)}
+    .opt[aria-checked="true"]{border-color: rgba(110,231,255,.55); background: rgba(110,231,255,.08)}
+    .fb{margin-top:8px; font-size:13px}
+    .fb.ok{color:var(--ok)}
+    .fb.bad{color:var(--bad)}
+    .score{
+      border:1px dashed rgba(110,231,255,.45);
+      border-radius:16px; padding:10px 12px;
+      background: rgba(110,231,255,.06);
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      flex-wrap:wrap;
+    }
+
+    /* Slider */
+    .sliderRow{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    input[type="range"]{width: 260px; max-width: 100%}
+
+    /* SVG */
+    .svgWrap{
+      border:1px solid var(--line); border-radius:16px; padding:10px;
+      background: rgba(255,255,255,.02);
+    }
+
+    /* Planner */
+    textarea{
+      width:100%; min-height:88px; resize:vertical;
+      border:1px solid var(--line); border-radius:14px;
+      background: rgba(0,0,0,.18); color: var(--text);
+      padding:10px; font-size:13px;
+    }
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .tag{
+      display:inline-flex; gap:8px; align-items:center;
+      border:1px solid var(--line); border-radius:999px; padding:6px 10px;
+      background: rgba(255,255,255,.03); font-size:12px; color:var(--muted)
+    }
+    .check{
+      display:flex; gap:8px; align-items:flex-start;
+      padding:8px 10px; border:1px solid var(--line); border-radius:14px;
+      background: rgba(255,255,255,.02);
+    }
+    .check input{margin-top:3px}
+    footer{
+      margin:14px 0 4px;
+      color:var(--muted); font-size:12px; text-align:center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1 id="appTitle">Mission 12 — The Church’s Mission: Evangelism & Missio Dei</h1>
+        <div class="sub" id="appSub">
+          Interactive learning app (EN/KO) • single-file • quiz + scenarios + K→S→U→W→T planner
+        </div>
+        <div class="kpi" style="margin-top:10px">
+          <span class="chip" id="chip1">Sizemore: Evangelize + Edify</span>
+          <span class="chip" id="chip2">Migliore: Participate in Missio Dei</span>
+          <span class="chip" id="chip3">Tension: Emic vs Etic</span>
+          <span class="chip" id="chip4">Spatial: Center→Margins→Return</span>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="pill" aria-label="Language toggle">
+          <span id="langLabel">Language</span>
+          <button class="btn primary" id="btnEN" type="button">EN</button>
+          <button class="btn" id="btnKO" type="button">KO</button>
+        </div>
+        <button class="btn" id="btnReset" type="button">Reset</button>
+      </div>
+    </header>
+
+    <nav role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" aria-selected="true" data-tab="learn" id="tabLearn">Learn</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="explore" id="tabExplore">Explore</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="practice" id="tabPractice">Practice</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="reflect" id="tabReflect">Reflect</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="about" id="tabAbout">About</button>
+    </nav>
+
+    <main>
+      <!-- LEFT -->
+      <section class="card" id="panelLeft" aria-live="polite"></section>
+
+      <!-- RIGHT -->
+      <aside class="card" id="panelRight">
+        <h2 id="sideTitle">Quick Tools</h2>
+
+        <details open>
+          <summary id="keyTermsTitle">Key Terms</summary>
+          <div class="small muted" id="keyTerms"></div>
+        </details>
+
+        <details>
+          <summary id="passagesTitle">Biblical Anchors (references)</summary>
+          <div class="small muted" id="passages"></div>
+        </details>
+
+        <details>
+          <summary id="microPromptsTitle">Micro Prompts (for discussion)</summary>
+          <div class="small muted" id="microPrompts"></div>
+        </details>
+      </aside>
+    </main>
+
+    <footer id="footerNote">
+      Tip: Everything stays in your browser. No uploads. Use “Reflect” to save commitments locally.
+    </footer>
+  </div>
+
+  <script>
+    /***********************
+     * DATA (EN / KO)
+     ***********************/
+    const STR = {
+      en: {
+        appTitle: "Mission 12 — The Church’s Mission: Evangelism & Missio Dei",
+        appSub: "Interactive learning app (EN/KO) • single-file • quiz + scenarios + K→S→U→W→T planner",
+        chips: [
+          "Sizemore: Evangelize + Edify",
+          "Migliore: Participate in Missio Dei",
+          "Tension: Emic vs Etic",
+          "Spatial: Center→Margins→Return"
+        ],
+        tabs: { learn:"Learn", explore:"Explore", practice:"Practice", reflect:"Reflect", about:"About" },
+        right: {
+          title:"Quick Tools",
+          keyTermsTitle:"Key Terms",
+          passagesTitle:"Biblical Anchors (references)",
+          microPromptsTitle:"Micro Prompts (for discussion)",
+          keyTerms: [
+            "<b>Mission</b> (Lat. <i>mitto</i>, “I send”) • <b>Missionary</b> (“one who is sent”) • <b>Apostolos</b> (NT: “sent one” / apostle)",
+            "<b>Evangelization</b>: bringing people to Christ (proclaim, call, baptize)",
+            "<b>Edification / Discipleship</b>: forming obedience and Christ-likeness over time",
+            "<b>Missio Dei</b>: the church participates in the mission of the triune God",
+            "<b>Kenosis</b>: self-giving / self-emptying; de-centering privilege for others’ good",
+            "<b>Indigeneity</b>: empowering local believers; avoiding cultural export or control"
+          ].join("<br><br>"),
+          passages: [
+            "Matt 28:19–20 (Great Commission: make disciples; teach obedience)",
+            "Acts 4:12 (exclusive salvation claim: Christ as Savior)",
+            "1 Cor 8:4–6 (one God; Christ in relation to God’s saving work)",
+            "2 Cor 5:18–20 (reconciliation; ambassadors — referenced conceptually)",
+            "John 20:21 (sending pattern — referenced conceptually)"
+          ].join("<br>"),
+          microPrompts: [
+            "Where has “mission” been reduced to programs, survival, or institutional expansion?",
+            "How do proclamation and justice/service belong together without collapse into either extreme?",
+            "Name one historical harm linked to missions; what repentance + repair could look like now.",
+            "What would it mean for your church to re-route resources from “center comfort” to “margins”?"
+          ].join("<br><br>")
+        },
+        learn: {
+          h2:"Core Lecture Map",
+          intro: [
+            "Why does the church exist at all? The church is more than a building, a service-provider, or an institution trying to survive.",
+            "Before budgets and programs, the church is a community <b>called by Christ</b>, <b>gathered around Christ</b>, and <b>sent by Christ</b>."
+          ],
+          sections: [
+            {
+              title:"A. Core purpose and definition of mission",
+              body:[
+                "“Mission” comes from Latin <i>mitto</i> (“I send”). In the New Testament, a “sent one” is described by <i>apostolos</i> (apostle).",
+                "Mission begins with God’s sending character and becomes the church’s identity: gathered → sent → gathering others → sending again."
+              ]
+            },
+            {
+              title:"B. Sizemore: evangelization + edification (Great Commission focus)",
+              body:[
+                "Sizemore emphasizes Matthew 28:19–20 as a sharp center: the church exists to make disciples.",
+                "<b>Evangelization</b>: bringing people to Christ (proclaiming the gospel, calling repentance/faith, baptizing).",
+                "<b>Edification (discipleship)</b>: teaching believers to obey Jesus—ongoing formation into Christ-likeness.",
+                "Spatial image: <b>Center</b> (Jesus’ command) → <b>Outgoing arrows</b> (sent to nations) → <b>Return flow</b> (people brought into Christ and then sent)."
+              ]
+            },
+            {
+              title:"C. Motivations and scope",
+              body:[
+                "Why mission? Two drivers: (1) the gospel’s exclusive claim about God and salvation in Christ; (2) a universal human need for reconciliation/salvation.",
+                "If Christ truly is Savior and humans truly need saving, love cannot remain indifferent.",
+                "Scope today includes geography, culture (language/class/subculture), and digital spaces."
+              ]
+            },
+            {
+              title:"D. Responsibility and methods (indigeneity)",
+              body:[
+                "Mission responsibility belongs to the whole church—not only professionals. Every Christian is a witness; every local church a mission base.",
+                "Paul’s pattern can be described as churches that are <b>self-governing</b>, <b>self-supporting</b>, <b>self-propagating</b> (local leadership, local giving, local multiplication).",
+                "Indigeneity requires constant self-check: Are we pointing to Christ or exporting our originating culture? Are locals empowered or controlled?"
+              ]
+            },
+            {
+              title:"E. Migliore: participation in the missio Dei (Trinitarian horizon)",
+              body:[
+                "Migliore broadens the horizon: the church does not “own” a mission separate from God; it <b>participates</b> in the mission of the triune God (<i>missio Dei</i>).",
+                "Two inseparable aspects: <b>Church as communion</b> (forgiveness, reconciliation, shared love) and <b>Church as mission</b> (sent into the world).",
+                "Mission is grounded in the Father’s sending love, the Son’s reconciling work, and the Spirit’s transforming presence."
+              ]
+            },
+            {
+              title:"F. Models and dimensions",
+              body:[
+                "Models: <b>Sacrament</b> (sign/instrument of grace), <b>Herald</b> (proclamation), <b>Servant</b> (for others, justice/peace). Each has strengths and dangers.",
+                "Migliore leans toward a unified communion + mission model.",
+                "Mission also expresses Christ’s threefold office: <b>Priestly</b> (forgiveness/prayer/healing), <b>Prophetic</b> (truth + exposing idolatry/injustice/violence), <b>Royal</b> (protecting the weak; stewarding resources for justice/peace)."
+              ]
+            },
+            {
+              title:"G. Emic–etic tension and kenotic movement",
+              body:[
+                "<b>Emic</b>: mission is obedience to Christ and love of neighbor. <b>Etic</b>: mission can look like imperialism, disrespect, or arrogance—especially in light of colonial histories.",
+                "A mature missional theology confesses historical sins, recenters on God’s self-giving love, practices listening, seeks justice/peace, and refuses cultural superiority.",
+                "Spatial-relational pattern: movement from the church’s “center comfort” toward the “margins” through kenosis (de-centering privilege for others’ reconciliation)."
+              ]
+            },
+            {
+              title:"H. Synthesis via K→S→U→W→T",
+              body:[
+                "<b>K</b>: mission is evangelize+disciple (Sizemore) and participation in triune reconciling love (Migliore).",
+                "<b>U</b>: proclamation and service belong together; personal conversion and world-oriented justice are not enemies.",
+                "<b>T</b>: prayer, giving, hospitality, advocacy, and witness in word + deed.",
+                "Conclusion: a non-missionary church contradicts the missionary love of the triune God."
+              ]
+            }
+          ]
+        },
+        explore: {
+          h2:"Explore: Models, Map, and Lenses",
+          modelTitle:"Mission Models (click to reveal)",
+          mapTitle:"Spatial Map: Center → Margins → Return & Send",
+          lensTitle:"Emic–Etic Lens (drag)",
+          lensLeft:"Emic (inside): obedience + love",
+          lensRight:"Etic (outside): imperialism + harm suspicion",
+          lensGuide:[
+            "As you move the slider, notice how explanation must change without changing the center (Christ).",
+            "Healthy mission holds: repentance for harms + humility + listening + justice + proclamation."
+          ],
+          models:[
+            { name:"Sacrament", strength:"Sign/instrument of God’s grace", danger:"Ecclesiocentrism (church-centeredness that neglects witness/service)" },
+            { name:"Herald", strength:"Keeps proclamation central", danger:"Can dominate/patronize; can ignore concrete human needs" },
+            { name:"Servant", strength:"Exists for others; justice/peace engagement", danger:"Mission reduced to activism without Christ-centered proclamation" },
+            { name:"Unified", strength:"Communion + mission together", danger:"Hard work: requires both truth-telling and deep compassion" }
+          ],
+          mapLegend:[
+            "<b>Center:</b> Jesus’ sending command + communion with God",
+            "<b>Outgoing:</b> witness across nations/cultures/digital spaces",
+            "<b>Return:</b> people reconciled into Christ, formed, and sent"
+          ]
+        },
+        practice: {
+          h2:"Practice: Quiz + Scenario Lab",
+          quizTitle:"Knowledge Check (auto-graded)",
+          quizHelp:"Answer, then press “Grade Quiz”. You’ll receive feedback for each item.",
+          btnGrade:"Grade Quiz",
+          btnRetry:"Retry",
+          scenarioTitle:"Scenario Lab (discernment)",
+          scenarioHelp:"Choose the wisest response that holds proclamation + humility + justice together.",
+          scenarios:[
+            {
+              prompt:"A friend says: “Christian mission is just cultural imperialism.” What is the best first move?",
+              options:[
+                "Argue that they’re wrong and list Christian achievements.",
+                "Listen, acknowledge historical harms, clarify missio Dei (God’s self-giving love), and ask what repair would look like.",
+                "Avoid the topic; mission is private.",
+                "Explain only doctrinal points and ignore social harm concerns."
+              ],
+              answer:1,
+              why:"A mature response practices humility and truth: confession + listening + clarity that mission is participation in God’s reconciling love, not cultural export."
+            },
+            {
+              prompt:"Your church spends most resources on internal comfort. What aligns with the lecture’s “center→margins” flow?",
+              options:[
+                "Increase internal programs first; margins later.",
+                "Redirect time/resources toward neighbors in need and cross-cultural/digital witness while strengthening discipleship.",
+                "Stop proclamation to avoid offense.",
+                "Only send money; avoid relationships."
+              ],
+              answer:1,
+              why:"Mission is not either/or: re-route resources outward while maintaining formation (edification) and witness."
+            }
+          ]
+        },
+        reflect: {
+          h2:"Reflect: K→S→U→W→T Planner (saved locally)",
+          helper:"Write briefly. Press Save. You can export your notes as a text block.",
+          fields:[
+            { key:"K", label:"K — Knowledge (what I learned)", hint:"e.g., mission = evangelize+disciple AND participate in missio Dei" },
+            { key:"S", label:"S — Study (what I need to examine next)", hint:"e.g., colonial histories; local context; Acts 4:12 questions; justice + proclamation" },
+            { key:"U", label:"U — Understanding (how it fits together)", hint:"e.g., communion + mission; threefold office; center→margins flow" },
+            { key:"W", label:"W — Wisdom (discernment for my context)", hint:"e.g., what humility, listening, and repair require here" },
+            { key:"T", label:"T — Transformative Action (next 7 days)", hint:"e.g., prayer; hospitality; giving; advocacy; witness; one concrete relationship step" }
+          ],
+          practicesTitle:"Concrete Practices (checklist)",
+          practices:[
+            "Pray for neighbors / nations with names and stories",
+            "Practice hospitality: welcome a stranger or outsider",
+            "Give resources toward margins (time, money, skills)",
+            "Witness in word + deed with humility",
+            "Advocate for justice/peace; protect the vulnerable",
+            "Learn from local voices; avoid cultural export"
+          ],
+          btnSave:"Save",
+          btnExport:"Export Notes",
+          btnClear:"Clear Saved"
+        },
+        about: {
+          h2:"About & Teaching Notes",
+          body:[
+            "This app paraphrases lecture concepts rather than quoting long texts or copyrighted Bible translations.",
+            "You can customize terminology, required readings, and quiz items for your course.",
+            "Suggested flow (60–90 min): Learn (20) → Explore (15) → Practice (15) → small-group discussion (15) → Reflect (10)."
+          ],
+          readingTitle:"Optional reading pointers (edit for your syllabus)",
+          readings:[
+            "Matthew 28:19–20; Acts 4:12; 1 Corinthians 8:4–6; 2 Corinthians 5:18–20",
+            "Migliore on church as communion + mission; critiques of mission-as-power/culture-export",
+            "Missiology overview: missio Dei and postcolonial mission critiques (choose your course texts)"
+          ]
+        },
+        ui: {
+          reset:"Reset",
+          language:"Language",
+          saved:"Saved ✔",
+          cleared:"Cleared.",
+          exportTitle:"Export (copy/paste):",
+          scoreLabel:"Score"
+        }
+      },
+
+      ko: {
+        appTitle: "선교 12 — 교회의 사명: 전도와 미시오 데이(Missio Dei)",
+        appSub: "인터랙티브 학습 앱 (EN/KO) • 단일 파일 • 퀴즈 + 시나리오 + K→S→U→W→T 플래너",
+        chips: [
+          "사이즈모어: 전도 + 양육(제자훈련)",
+          "미글리오레: 미시오 데이 참여",
+          "긴장: 에믹 vs 에틱",
+          "공간: 중심→변두리→회귀"
+        ],
+        tabs: { learn:"학습", explore:"탐구", practice:"연습", reflect:"성찰", about:"안내" },
+        right: {
+          title:"빠른 도구",
+          keyTermsTitle:"핵심 용어",
+          passagesTitle:"성경 앵커(참조)",
+          microPromptsTitle:"미니 질문(토론용)",
+          keyTerms: [
+            "<b>선교/미션</b>(Lat. <i>mitto</i>, “보내다”) • <b>선교사</b>(보냄 받은 자) • <b>ἀπόστολος</b>(사도/보냄 받은 자)",
+            "<b>전도</b>: 사람을 그리스도께 인도(복음 선포, 회개/믿음 촉구, 세례)",
+            "<b>양육/제자훈련</b>: 예수의 명령에 순종하도록 지속적으로 형성",
+            "<b>미시오 데이</b>: 교회가 삼위 하나님의 선교에 “참여”함",
+            "<b>케노시스</b>: 자기 비움/자기 내어줌(특권을 탈중심화하여 타자를 살림)",
+            "<b>토착화(Indigeneity)</b>: 현지 신자 권한 부여; 문화 수출/통제 경계"
+          ].join("<br><br>"),
+          passages: [
+            "마 28:19–20 (지상명령: 제자 삼기; 순종을 가르침)",
+            "행 4:12 (구원의 유일성 주장)",
+            "고전 8:4–6 (한 하나님; 그리스도와 구원의 관계)",
+            "고후 5:18–20 (화해; ‘대사’ 개념 — 개념적으로 참조)",
+            "요 20:21 (보냄의 패턴 — 개념적으로 참조)"
+          ].join("<br>"),
+          microPrompts: [
+            "‘선교’가 프로그램/생존/영향력 확장으로 축소된 경험이 있는가?",
+            "선포와 정의/섬김을 어떻게 함께 붙들 것인가(둘 중 하나로 붕괴되지 않게)?",
+            "선교와 연결된 역사적 상처 하나를 말해보라. 오늘의 회개와 수선은 무엇인가?",
+            "우리 공동체의 자원 흐름을 ‘중심의 편안함’에서 ‘변두리’로 옮긴다면 무엇이 바뀌나?"
+          ].join("<br><br>")
+        },
+        learn: {
+          h2:"강의 핵심 지도",
+          intro: [
+            "교회는 왜 존재하는가? 교회는 건물/서비스 제공자/생존을 위한 기관 그 이상이다.",
+            "예산과 프로그램 이전에 교회는 <b>그리스도께 부름받고</b>, <b>그리스도 중심으로 모이며</b>, <b>그리스도에 의해 파송되는</b> 공동체다."
+          ],
+          sections: [
+            {
+              title:"A. 선교의 핵심 목적과 정의",
+              body:[
+                "‘선교’는 <i>mitto</i>(보내다)에서 왔다. 신약에서 ‘보냄 받은 자’는 <i>ἀπόστολος</i>(사도)로 묘사된다.",
+                "선교는 하나님의 ‘보내시는’ 성품에서 시작되어 교회의 정체성이 된다: 모임 → 파송 → 또 다른 모임 → 다시 파송."
+              ]
+            },
+            {
+              title:"B. 사이즈모어: 전도 + 양육(지상명령 중심)",
+              body:[
+                "사이즈모어는 마 28:19–20을 ‘중심’으로 강조한다: 교회는 제자 삼기 위해 존재한다.",
+                "<b>전도</b>: 사람을 그리스도께 인도(복음 선포, 회개/믿음 촉구, 세례).",
+                "<b>양육(제자훈련)</b>: 예수의 명령에 순종하도록 지속적으로 형성(그리스도를 닮아감).",
+                "공간 이미지: <b>중심</b>(예수의 명령) → <b>바깥으로 화살표</b>(열방으로 파송) → <b>회귀 흐름</b>(그리스도 안으로 들어오고 다시 파송)."
+              ]
+            },
+            {
+              title:"C. 선교의 동기와 범위",
+              body:[
+                "왜 선교인가? (1) 복음의 유일/배타적 주장(하나님/구원자), (2) 모든 인간의 보편적 필요(화해/구원).",
+                "그리스도가 참 구원자이고 인간이 참으로 구원이 필요하다면, 사랑은 무관심으로 머물 수 없다.",
+                "오늘의 범위: 지리적 경계, 문화(언어/계층/하위문화), 디지털 공간."
+              ]
+            },
+            {
+              title:"D. 책임과 방법(토착화 원리)",
+              body:[
+                "선교 책임은 ‘전문가’만이 아니라 전체 교회에 있다. 모든 신자는 증인이며, 모든 지역교회는 선교 기지다.",
+                "바울의 방식은 <b>자치</b>, <b>자립</b>, <b>자전</b>(자체 지도력, 자체 헌신/재정, 자체 증식)으로 설명할 수 있다.",
+                "토착화의 자기 점검: 그리스도를 가리키는가, 우리 문화를 수출하는가? 현지 신자를 세우는가, 통제하는가?"
+              ]
+            },
+            {
+              title:"E. 미글리오레: 미시오 데이 참여(삼위일체적 지평)",
+              body:[
+                "미글리오레는 지평을 넓힌다: 교회가 하나님 밖에서 ‘자기 선교’를 갖는 것이 아니라, 교회는 <b>삼위 하나님의 선교(missio Dei)에 참여</b>한다.",
+                "두 측면은 분리될 수 없다: <b>교회=코이노니아(공동체)</b>(용서/화해/사랑) + <b>교회=선교</b>(세상으로 파송).",
+                "선교는 성부의 보내는 사랑, 성자의 화해 사역, 성령의 변혁적 임재에 뿌리를 둔다."
+              ]
+            },
+            {
+              title:"F. 선교 모델과 차원",
+              body:[
+                "모델: <b>성례</b>(은총의 표지/도구), <b>선포자</b>(말씀 선포), <b>종/섬김</b>(타자를 위한 존재). 각 모델은 강점과 위험을 가진다.",
+                "미글리오레는 ‘공동체 + 선교’의 통합 모델을 지향한다.",
+                "선교는 그리스도의 삼중 직분과도 연결된다: <b>제사장</b>(용서/기도/치유), <b>선지자</b>(진리/우상·불의·폭력 폭로), <b>왕</b>(약자 보호; 자원으로 정의/평화 섬김)."
+              ]
+            },
+            {
+              title:"G. 에믹–에틱 긴장과 케노시스적 이동",
+              body:[
+                "<b>에믹</b>: 선교는 그리스도께 순종하며 이웃을 사랑하는 행위. <b>에틱</b>: 선교는 제국주의/식민주의/무례/오만으로 보일 수 있음(역사적 기억 포함).",
+                "성숙한 선교 신학은 역사적 죄를 고백하고, 하나님의 자기 내어줌 사랑에 재중심화하며, 경청·정의·평화를 실천하고, 문화적 우월성을 거부한다.",
+                "공간-관계 패턴: ‘중심의 편안함’에서 ‘변두리’로—케노시스(특권의 탈중심화)를 통해 타자의 화해와 하나님 나라 경험을 돕는다."
+              ]
+            },
+            {
+              title:"H. K→S→U→W→T로 통합",
+              body:[
+                "<b>K</b>: 선교는 전도+제자훈련(사이즈모어)이며, 동시에 삼위 하나님의 화해 사랑에 참여(미글리오레)다.",
+                "<b>U</b>: 선포와 섬김은 함께 간다. 개인의 회심과 세계-지향적 정의는 적대가 아니다.",
+                "<b>T</b>: 기도, 나눔, 환대, 정의 옹호, 말과 삶의 증언.",
+                "결론: 삼위 하나님의 ‘보내는 사랑’ 앞에서 비선교적 교회는 자기모순이 된다."
+              ]
+            }
+          ]
+        },
+        explore: {
+          h2:"탐구: 모델·지도·렌즈",
+          modelTitle:"선교 모델(클릭하여 펼치기)",
+          mapTitle:"공간 지도: 중심 → 변두리 → 회귀 & 재파송",
+          lensTitle:"에믹–에틱 렌즈(드래그)",
+          lensLeft:"에믹(내부): 순종 + 사랑",
+          lensRight:"에틱(외부): 제국주의/상처 의심",
+          lensGuide:[
+            "슬라이더를 움직이며 ‘중심(그리스도)’은 유지하되 설명 방식이 어떻게 달라져야 하는지 관찰하라.",
+            "건강한 선교는: 상처 고백 + 겸손 + 경청 + 정의 + 선포를 함께 붙든다."
+          ],
+          models:[
+            { name:"성례", strength:"하나님의 은총을 드러내는 표지/도구", danger:"교회중심주의(사회적 증언/섬김 소홀)" },
+            { name:"선포자", strength:"말씀 선포의 중심성 유지", danger:"지배/후견주의로 흐르거나 구체적 필요를 무시할 수 있음" },
+            { name:"종/섬김", strength:"‘타자를 위해’ 존재; 정의/평화 참여", danger:"그리스도 중심 선포 없이 활동주의로 축소" },
+            { name:"통합", strength:"공동체(코이노니아) + 선교를 함께", danger:"쉬운 길이 아님: 진실 말하기와 깊은 연민을 동시에 요구" }
+          ],
+          mapLegend:[
+            "<b>중심:</b> 예수의 파송 명령 + 하나님과의 교제",
+            "<b>바깥으로:</b> 열방/문화/디지털 공간에서의 증언",
+            "<b>회귀:</b> 그리스도 안으로 들어와 형성되고 다시 파송"
+          ]
+        },
+        practice: {
+          h2:"연습: 퀴즈 + 시나리오",
+          quizTitle:"이해 점검(자동 채점)",
+          quizHelp:"답을 고른 뒤 “채점하기”를 누르세요. 문항별 피드백이 나옵니다.",
+          btnGrade:"채점하기",
+          btnRetry:"다시하기",
+          scenarioTitle:"시나리오 랩(분별)",
+          scenarioHelp:"선포 + 겸손 + 정의/평화를 함께 붙드는 가장 지혜로운 응답을 고르세요.",
+          scenarios:[
+            {
+              prompt:"친구가 말한다: “기독교 선교는 문화 제국주의야.” 가장 좋은 ‘첫 움직임’은?",
+              options:[
+                "그들이 틀렸다고 주장하며 기독교의 성과를 나열한다.",
+                "경청하고 역사적 상처를 인정하며, 미시오 데이(하나님의 자기 내어줌 사랑)를 설명하고, 어떤 수선이 필요한지 묻는다.",
+                "논쟁을 피한다. 선교는 개인 문제다.",
+                "교리만 설명하고 사회적 상처 문제는 무시한다."
+              ],
+              answer:1,
+              why:"성숙한 응답은 겸손과 진실을 함께: 고백 + 경청 + ‘문화 수출’이 아니라 하나님의 화해 사랑 참여라는 분명함."
+            },
+            {
+              prompt:"교회가 자원을 주로 내부 편안함에 사용한다. 강의의 ‘중심→변두리’ 흐름에 맞는 선택은?",
+              options:[
+                "내부 프로그램을 더 늘린 후 변두리는 나중에.",
+                "양육을 강화하면서도 이웃·취약층·타문화/디지털 증언을 위해 시간과 자원을 바깥으로 재배치한다.",
+                "오해를 피하려 선포를 중단한다.",
+                "돈만 보내고 관계는 피한다."
+              ],
+              answer:1,
+              why:"선교는 둘 중 하나가 아니라 함께다: 바깥으로 흐름을 만들되 형성(양육)과 증언을 유지."
+            }
+          ]
+        },
+        reflect: {
+          h2:"성찰: K→S→U→W→T 플래너(로컬 저장)",
+          helper:"짧게 적고 저장하세요. ‘내보내기’로 텍스트를 복사할 수 있습니다.",
+          fields:[
+            { key:"K", label:"K — 지식(배운 것)", hint:"예: 선교=전도+양육 AND 미시오 데이 참여" },
+            { key:"S", label:"S — 연구(더 살필 것)", hint:"예: 식민주의 역사; 현장 맥락; 유일성 주장과 대화; 정의+선포" },
+            { key:"U", label:"U — 이해(연결 그림)", hint:"예: 공동체+선교; 삼중 직분; 중심→변두리 흐름" },
+            { key:"W", label:"W — 지혜(나의 맥락에서 분별)", hint:"예: 겸손·경청·수선이 여기서 요구하는 것" },
+            { key:"T", label:"T — 변혁적 실천(7일 액션)", hint:"예: 기도; 환대; 나눔; 옹호; 말과 삶의 증언; 한 관계의 구체적 خطوة" }
+          ],
+          practicesTitle:"구체 실천(체크리스트)",
+          practices:[
+            "이웃/열방을 이름으로 품고 기도하기",
+            "환대 실천: 낯선 이를 맞아들이기",
+            "자원을 ‘변두리’로 흐르게 하기(시간/돈/기술)",
+            "겸손한 말·삶의 증언",
+            "정의/평화를 옹호하고 약자를 보호하기",
+            "현지/타자 목소리로 배우기(문화 수출 경계)"
+          ],
+          btnSave:"저장",
+          btnExport:"노트 내보내기",
+          btnClear:"저장 내용 삭제"
+        },
+        about: {
+          h2:"안내 & 수업 활용",
+          body:[
+            "이 앱은 강의 개념을 요약/재진술하며, 긴 인용이나 저작권 성경번역의 장문 인용을 피합니다.",
+            "용어, 필독자료, 퀴즈 문항을 수업에 맞게 수정하세요.",
+            "권장 흐름(60–90분): 학습(20) → 탐구(15) → 연습(15) → 소그룹 토론(15) → 성찰(10)."
+          ],
+          readingTitle:"추가 읽기(강의계획서에 맞게 수정)",
+          readings:[
+            "마 28:19–20; 행 4:12; 고전 8:4–6; 고후 5:18–20",
+            "미글리오레: 교회=공동체+선교, 선교의 왜곡(권력/문화수출) 비판",
+            "미시오 데이와 포스트콜로니얼 선교 비판 개요(수업 텍스트 선택)"
+          ]
+        },
+        ui: {
+          reset:"초기화",
+          language:"언어",
+          saved:"저장됨 ✔",
+          cleared:"삭제됨.",
+          exportTitle:"내보내기(복사/붙여넣기):",
+          scoreLabel:"점수"
+        }
+      }
+    };
+
+    const QUIZ = [
+      {
+        id:"q1",
+        en:{
+          q:"The word “mission” is rooted in Latin mitto, meaning…",
+          opts:["to teach","to send","to worship","to govern"],
+          a:1,
+          why:"Mission begins with sending—identity before programs."
+        },
+        ko:{
+          q:"‘선교/미션’은 라틴어 mitto에서 왔으며 뜻은…",
+          opts:["가르치다","보내다","예배하다","통치하다"],
+          a:1,
+          why:"선교는 ‘보냄’에서 시작한다(프로그램 이전의 정체성)."
+        }
+      },
+      {
+        id:"q2",
+        en:{
+          q:"Sizemore’s two main tasks (Great Commission focus) are best summarized as…",
+          opts:["Power + influence","Evangelization + edification","Ritual + tradition","Politics + activism"],
+          a:1,
+          why:"Bring people to Christ and form them into obedience/Christ-likeness."
+        },
+        ko:{
+          q:"사이즈모어의 두 핵심 과업(지상명령)은…",
+          opts:["권력 + 영향력","전도 + 양육(제자훈련)","의례 + 전통","정치 + 운동"],
+          a:1,
+          why:"그리스도께 인도하고, 순종/그리스도 닮음으로 형성한다."
+        }
+      },
+      {
+        id:"q3",
+        en:{
+          q:"Migliore’s key shift is that the church…",
+          opts:["owns its own mission separate from God","participates in the mission of the triune God (missio Dei)","exists mainly to preserve Western culture","should avoid the world entirely"],
+          a:1,
+          why:"Mission is grounded in Father/Son/Spirit sending and reconciling love."
+        },
+        ko:{
+          q:"미글리오레의 핵심 전환은 교회가…",
+          opts:["하나님과 별개로 자기 선교를 가진다","삼위 하나님의 선교(missio Dei)에 참여한다","서구 문화를 보존하는 것이 주목적이다","세상을 완전히 회피해야 한다"],
+          a:1,
+          why:"선교는 성부·성자·성령의 보내는/화해/변혁의 사랑에 뿌리를 둔다."
+        }
+      },
+      {
+        id:"q4",
+        en:{
+          q:"Which pairing best reflects Migliore’s two inseparable aspects of the church?",
+          opts:["Entertainment + therapy","Communion + mission","Law + empire","Private faith + silence"],
+          a:1,
+          why:"Communion (forgiveness/reconciliation) and mission (being sent) belong together."
+        },
+        ko:{
+          q:"미글리오레가 말하는 교회의 분리 불가능한 두 측면은?",
+          opts:["엔터테인먼트 + 치유서비스","공동체(코이노니아) + 선교","율법 + 제국","개인신앙 + 침묵"],
+          a:1,
+          why:"용서/화해의 공동체성과 파송된 선교성은 함께 간다."
+        }
+      },
+      {
+        id:"q5",
+        en:{
+          q:"The danger of the “Servant” model (if isolated) is…",
+          opts:["Too much proclamation","Mission reduced to activism without Christ-centered proclamation","Ignoring human needs","Refusing justice and peace work"],
+          a:1,
+          why:"Service must remain joined to Christ-centered witness."
+        },
+        ko:{
+          q:"‘종/섬김’ 모델이 고립될 때의 위험은…",
+          opts:["선포가 과도해짐","그리스도 중심 선포 없이 활동주의로 축소","인간의 필요를 무시함","정의/평화 사역을 거부함"],
+          a:1,
+          why:"섬김은 그리스도 중심 증언과 결합되어야 한다."
+        }
+      },
+      {
+        id:"q6",
+        en:{
+          q:"Paul’s mission method can be described as forming churches that are…",
+          opts:["dependent on outsiders forever","self-governing, self-supporting, self-propagating","controlled centrally with no local leaders","purely digital with no embodied community"],
+          a:1,
+          why:"Indigeneity empowers local leadership, giving, and multiplication."
+        },
+        ko:{
+          q:"바울의 선교 방식은 교회를 …로 세우는 것으로 요약될 수 있다.",
+          opts:["영원히 외부 의존","자치·자립·자전","지역 지도자 없이 중앙 통제","완전 디지털로만 운영"],
+          a:1,
+          why:"토착화는 현지 지도력/헌신/증식을 세운다."
+        }
+      },
+      {
+        id:"q7",
+        en:{
+          q:"The lecture’s emic–etic tension highlights that outsiders may perceive mission as…",
+          opts:["always neutral","cultural imperialism or disrespect (especially given colonial histories)","only charity with no message","only personal spirituality"],
+          a:1,
+          why:"This calls for confession, humility, listening, justice, and clarity about missio Dei."
+        },
+        ko:{
+          q:"강의의 에믹–에틱 긴장은 외부인이 선교를 …로 볼 수 있음을 강조한다.",
+          opts:["항상 중립적","문화 제국주의/무례(식민주의 역사 맥락)","메시지 없는 자선만","개인 영성만"],
+          a:1,
+          why:"상처 고백, 겸손, 경청, 정의, 미시오 데이의 명료함이 필요하다."
+        }
+      },
+      {
+        id:"q8",
+        en:{
+          q:"In the spatial-relational image, mission is best pictured as…",
+          opts:["staying at the center to preserve comfort","center → margins → return & send again","eliminating the church","only expanding institutional power"],
+          a:1,
+          why:"Sending outward and bringing people into formation creates a return-and-send loop."
+        },
+        ko:{
+          q:"공간-관계 이미지에서 선교는 …로 가장 잘 묘사된다.",
+          opts:["중심에 머물러 편안함 유지","중심→변두리→회귀 & 재파송","교회 자체를 제거","기관 권력 확장만"],
+          a:1,
+          why:"바깥으로 나가고, 그리스도 안에서 형성되어 다시 파송되는 순환."
+        }
+      }
+    ];
+
+    /***********************
+     * STATE
+     ***********************/
+    let lang = localStorage.getItem("m12_lang") || "en";
+    let tab = localStorage.getItem("m12_tab") || "learn";
+    const LS_KEY = "m12_reflect_v1";
+
+    /***********************
+     * HELPERS
+     ***********************/
+    const $ = (sel) => document.querySelector(sel);
+    const esc = (s) => (s||"").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    function setTab(next){
+      tab = next;
+      localStorage.setItem("m12_tab", tab);
+      document.querySelectorAll(".tab").forEach(b=>{
+        const on = b.dataset.tab === tab;
+        b.setAttribute("aria-selected", on ? "true":"false");
+      });
+      render();
+    }
+    function setLang(next){
+      lang = next;
+      localStorage.setItem("m12_lang", lang);
+      $("#btnEN").classList.toggle("primary", lang==="en");
+      $("#btnKO").classList.toggle("primary", lang==="ko");
+      renderShell();
+      render();
+    }
+
+    /***********************
+     * RENDER SHELL (header/right)
+     ***********************/
+    function renderShell(){
+      const S = STR[lang];
+      $("#appTitle").textContent = S.appTitle;
+      $("#appSub").textContent = S.appSub;
+
+      $("#chip1").textContent = S.chips[0];
+      $("#chip2").textContent = S.chips[1];
+      $("#chip3").textContent = S.chips[2];
+      $("#chip4").textContent = S.chips[3];
+
+      $("#tabLearn").textContent = S.tabs.learn;
+      $("#tabExplore").textContent = S.tabs.explore;
+      $("#tabPractice").textContent = S.tabs.practice;
+      $("#tabReflect").textContent = S.tabs.reflect;
+      $("#tabAbout").textContent = S.tabs.about;
+
+      $("#sideTitle").textContent = S.right.title;
+      $("#keyTermsTitle").textContent = S.right.keyTermsTitle;
+      $("#passagesTitle").textContent = S.right.passagesTitle;
+      $("#microPromptsTitle").textContent = S.right.microPromptsTitle;
+
+      $("#keyTerms").innerHTML = S.right.keyTerms;
+      $("#passages").innerHTML = S.right.passages;
+      $("#microPrompts").innerHTML = S.right.microPrompts;
+
+      $("#langLabel").textContent = S.ui.language;
+      $("#btnReset").textContent = S.ui.reset;
+    }
+
+    /***********************
+     * PANELS
+     ***********************/
+    function panelLearn(){
+      const S = STR[lang].learn;
+      const parts = [];
+      parts.push(`<h2>${S.h2}</h2>`);
+      parts.push(`<div class="small">${S.intro.map(p=>`<p>${p}</p>`).join("")}</div>`);
+      parts.push(`<div class="hr"></div>`);
+      S.sections.forEach(sec=>{
+        parts.push(`
+          <details>
+            <summary>${sec.title}</summary>
+            <div class="small muted">
+              ${sec.body.map(p=>`<p>${p}</p>`).join("")}
+            </div>
+          </details>
+        `);
+      });
+      return parts.join("");
+    }
+
+    function svgMapHTML(legendLines){
+      // simple spatial diagram in SVG
+      return `
+        <div class="svgWrap">
+          <div class="small muted" style="margin-bottom:10px">${legendLines.join("<br>")}</div>
+          <svg viewBox="0 0 760 220" width="100%" height="220" role="img" aria-label="Mission spatial map">
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                <path d="M0,0 L10,3 L0,6 Z" fill="rgba(110,231,255,.75)"></path>
+              </marker>
+              <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                <path d="M0,0 L10,3 L0,6 Z" fill="rgba(167,139,250,.75)"></path>
+              </marker>
+            </defs>
+
+            <!-- center -->
+            <circle cx="120" cy="110" r="54" fill="rgba(110,231,255,.10)" stroke="rgba(110,231,255,.55)" stroke-width="2"></circle>
+            <text x="120" y="106" text-anchor="middle" fill="rgba(231,238,247,.95)" font-size="14" font-weight="700">CENTER</text>
+            <text x="120" y="126" text-anchor="middle" fill="rgba(146,163,183,.95)" font-size="12">Christ / Sending</text>
+
+            <!-- margins cluster -->
+            <rect x="390" y="45" width="320" height="130" rx="18" fill="rgba(167,139,250,.08)" stroke="rgba(167,139,250,.50)" stroke-width="2"></rect>
+            <text x="550" y="74" text-anchor="middle" fill="rgba(231,238,247,.95)" font-size="14" font-weight="700">MARGINS</text>
+            <text x="550" y="96" text-anchor="middle" fill="rgba(146,163,183,.95)" font-size="12">Nations • Cultures • Digital</text>
+
+            <!-- outgoing arrows -->
+            <line x1="175" y1="86" x2="390" y2="72" stroke="rgba(110,231,255,.75)" stroke-width="3" marker-end="url(#arrow)"></line>
+            <line x1="175" y1="110" x2="390" y2="110" stroke="rgba(110,231,255,.75)" stroke-width="3" marker-end="url(#arrow)"></line>
+            <line x1="175" y1="134" x2="390" y2="148" stroke="rgba(110,231,255,.75)" stroke-width="3" marker-end="url(#arrow)"></line>
+
+            <text x="280" y="34" text-anchor="middle" fill="rgba(146,163,183,.95)" font-size="12">Outgoing witness</text>
+
+            <!-- return flow -->
+            <path d="M 620 175 C 610 205, 420 210, 240 170" fill="none"
+                  stroke="rgba(167,139,250,.75)" stroke-width="3" marker-end="url(#arrow2)"></path>
+            <text x="470" y="212" text-anchor="middle" fill="rgba(146,163,183,.95)" font-size="12">Return flow: reconciled → formed → sent</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function panelExplore(){
+      const S = STR[lang].explore;
+      const parts = [];
+      parts.push(`<h2>${S.h2}</h2>`);
+
+      parts.push(`<h3 class="small" style="margin:8px 0 6px">${S.modelTitle}</h3>`);
+      parts.push(`<div class="models" id="modelGrid">
+        ${S.models.map((m,i)=>`
+          <div class="model" role="button" tabindex="0" data-mi="${i}" aria-pressed="false">
+            <div class="name">${esc(m.name)}</div>
+            <div class="meta">${lang==="en" ? "Click to view strength & danger" : "클릭하여 강점/위험 보기"}</div>
+            <div class="reveal small">
+              <div><span class="tag">${lang==="en" ? "Strength" : "강점"}</span> ${esc(m.strength)}</div>
+              <div style="margin-top:8px"><span class="tag">${lang==="en" ? "Danger" : "위험"}</span> ${esc(m.danger)}</div>
+            </div>
+          </div>
+        `).join("")}
+      </div>`);
+
+      parts.push(`<div class="hr"></div>`);
+      parts.push(`<h3 class="small" style="margin:8px 0 6px">${S.mapTitle}</h3>`);
+      parts.push(svgMapHTML(S.mapLegend));
+
+      parts.push(`<div class="hr"></div>`);
+      parts.push(`<h3 class="small" style="margin:8px 0 6px">${S.lensTitle}</h3>`);
+      parts.push(`
+        <div class="sliderRow small muted">
+          <span>${S.lensLeft}</span>
+          <input id="lens" type="range" min="0" max="100" value="${Number(localStorage.getItem("m12_lens")||"50")}" />
+          <span>${S.lensRight}</span>
+        </div>
+        <div class="small" id="lensText" style="margin-top:10px"></div>
+        <div class="small muted" style="margin-top:10px">${S.lensGuide.map(x=>`• ${x}`).join("<br>")}</div>
+      `);
+
+      return parts.join("");
+    }
+
+    function panelPractice(){
+      const S = STR[lang].practice;
+      const parts = [];
+      parts.push(`<h2>${S.h2}</h2>`);
+
+      parts.push(`<h3 class="small" style="margin:8px 0 6px">${S.quizTitle}</h3>`);
+      parts.push(`<div class="small muted">${S.quizHelp}</div>`);
+
+      parts.push(`<div id="quizArea"></div>`);
+      parts.push(`
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary" id="gradeBtn" type="button">${S.btnGrade}</button>
+          <button class="btn" id="retryBtn" type="button">${S.btnRetry}</button>
+          <span class="tag" id="quizMsg" aria-live="polite"></span>
+        </div>
+      `);
+
+      parts.push(`<div class="hr"></div>`);
+      parts.push(`<h3 class="small" style="margin:8px 0 6px">${S.scenarioTitle}</h3>`);
+      parts.push(`<div class="small muted">${S.scenarioHelp}</div>`);
+      parts.push(`<div id="scenarioArea"></div>`);
+
+      return parts.join("");
+    }
+
+    function panelReflect(){
+      const S = STR[lang].reflect;
+      const saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+      const parts = [];
+      parts.push(`<h2>${S.h2}</h2>`);
+      parts.push(`<div class="small muted">${S.helper}</div>`);
+      parts.push(`<div class="hr"></div>`);
+
+      parts.push(`<div class="grid2">`);
+      S.fields.forEach(f=>{
+        parts.push(`
+          <div>
+            <div class="small" style="font-weight:700; margin-bottom:6px">${f.label}</div>
+            <div class="small muted" style="margin-bottom:6px">${f.hint}</div>
+            <textarea id="field_${f.key}" placeholder="${esc(f.hint)}">${esc(saved[f.key]||"")}</textarea>
+          </div>
+        `);
+      });
+      parts.push(`</div>`);
+
+      parts.push(`<div class="hr"></div>`);
+      parts.push(`<h3 class="small" style="margin:8px 0 6px">${S.practicesTitle}</h3>`);
+      const checks = saved._checks || {};
+      parts.push(`<div class="grid2">`);
+      S.practices.forEach((p,i)=>{
+        const ck = !!checks[i];
+        parts.push(`
+          <label class="check small">
+            <input type="checkbox" data-ck="${i}" ${ck ? "checked":""}/>
+            <span>${esc(p)}</span>
+          </label>
+        `);
+      });
+      parts.push(`</div>`);
+
+      parts.push(`<div class="row" style="margin-top:12px">
+        <button class="btn primary" id="saveReflect" type="button">${S.btnSave}</button>
+        <button class="btn" id="exportReflect" type="button">${S.btnExport}</button>
+        <button class="btn" id="clearReflect" type="button">${S.btnClear}</button>
+        <span class="tag" id="reflectMsg" aria-live="polite"></span>
+      </div>`);
+
+      parts.push(`<details style="margin-top:10px">
+        <summary>${STR[lang].ui.exportTitle}</summary>
+        <pre id="exportBox" class="small muted" style="white-space:pre-wrap; margin:10px 0 0"></pre>
+      </details>`);
+
+      return parts.join("");
+    }
+
+    function panelAbout(){
+      const S = STR[lang].about;
+      return `
+        <h2>${S.h2}</h2>
+        <div class="small muted">${S.body.map(p=>`<p>${p}</p>`).join("")}</div>
+        <div class="hr"></div>
+        <h3 class="small" style="margin:8px 0 6px">${S.readingTitle}</h3>
+        <ul class="small muted">
+          ${S.readings.map(r=>`<li>${r}</li>`).join("")}
+        </ul>
+        <div class="hr"></div>
+        <details>
+          <summary>${lang==="en" ? "Teacher tweak: add your own quiz items" : "교수자 팁: 퀴즈 문항 추가/수정"}</summary>
+          <div class="small muted">
+            <p>${lang==="en"
+              ? "Edit the QUIZ array in the script. Each item contains EN/KR question text, options, the correct index (a), and feedback (why)."
+              : "스크립트의 QUIZ 배열을 수정하세요. 각 문항은 EN/KR 질문, 보기, 정답 인덱스(a), 피드백(why)을 포함합니다."}</p>
+          </div>
+        </details>
+      `;
+    }
+
+    /***********************
+     * QUIZ RENDER + LOGIC
+     ***********************/
+    const quizState = { answers: {} };
+
+    function renderQuiz(){
+      const area = $("#quizArea");
+      if(!area) return;
+      const items = QUIZ.map((item, idx)=>{
+        const Q = item[lang];
+        const picked = quizState.answers[item.id];
+        return `
+          <div class="q" data-qid="${item.id}">
+            <h3>${idx+1}. ${esc(Q.q)}</h3>
+            <div class="opts" role="radiogroup" aria-label="Options">
+              ${Q.opts.map((o, oi)=>`
+                <div class="opt" role="radio" tabindex="0"
+                     aria-checked="${picked===oi ? "true":"false"}"
+                     data-oi="${oi}">
+                  ${esc(o)}
+                </div>
+              `).join("")}
+            </div>
+            <div class="fb" aria-live="polite"></div>
+          </div>
+        `;
+      }).join("");
+      area.innerHTML = items;
+
+      // attach handlers
+      area.querySelectorAll(".q").forEach(qEl=>{
+        qEl.querySelectorAll(".opt").forEach(opt=>{
+          const select = ()=>{
+            const qid = qEl.dataset.qid;
+            const oi = Number(opt.dataset.oi);
+            quizState.answers[qid] = oi;
+            qEl.querySelectorAll(".opt").forEach(o2=>{
+              o2.setAttribute("aria-checked", o2===opt ? "true":"false");
+            });
+          };
+          opt.addEventListener("click", select);
+          opt.addEventListener("keydown", (e)=>{
+            if(e.key==="Enter" || e.key===" "){ e.preventDefault(); select(); }
+          });
+        });
+      });
+    }
+
+    function gradeQuiz(){
+      let correct = 0;
+      QUIZ.forEach(item=>{
+        const picked = quizState.answers[item.id];
+        const A = item[lang].a;
+        const fb = item[lang].why;
+        const qEl = document.querySelector(`.q[data-qid="${item.id}"]`);
+        if(!qEl) return;
+        const fbEl = qEl.querySelector(".fb");
+        const ok = picked === A;
+        if(ok) correct++;
+        fbEl.className = "fb " + (ok ? "ok":"bad");
+        fbEl.textContent = (ok ? (lang==="en" ? "✔ Correct. " : "✔ 정답. ")
+                               : (lang==="en" ? "✘ Not quite. " : "✘ 오답. ")) + fb;
+      });
+      const msg = $("#quizMsg");
+      if(msg){
+        msg.textContent = `${STR[lang].ui.scoreLabel}: ${correct}/${QUIZ.length}`;
+      }
+    }
+
+    function retryQuiz(){
+      quizState.answers = {};
+      renderQuiz();
+      const msg = $("#quizMsg");
+      if(msg) msg.textContent = "";
+    }
+
+    /***********************
+     * SCENARIOS
+     ***********************/
+    function renderScenarios(){
+      const S = STR[lang].practice;
+      const area = $("#scenarioArea");
+      if(!area) return;
+
+      area.innerHTML = S.scenarios.map((sc, si)=>`
+        <div class="q" data-si="${si}">
+          <h3>${esc(sc.prompt)}</h3>
+          <div class="opts">
+            ${sc.options.map((o,oi)=>`
+              <div class="opt" role="button" tabindex="0" data-oi="${oi}">
+                ${esc(o)}
+              </div>
+            `).join("")}
+          </div>
+          <div class="fb" aria-live="polite"></div>
+        </div>
+      `).join("");
+
+      area.querySelectorAll(".q").forEach(q=>{
+        q.querySelectorAll(".opt").forEach(opt=>{
+          const pick = ()=>{
+            const si = Number(q.dataset.si);
+            const oi = Number(opt.dataset.oi);
+            const sc = S.scenarios[si];
+            const fbEl = q.querySelector(".fb");
+            const ok = oi === sc.answer;
+            fbEl.className = "fb " + (ok ? "ok":"bad");
+            fbEl.textContent = (ok ? (lang==="en" ? "✔ Wise choice. " : "✔ 좋은 선택. ")
+                                  : (lang==="en" ? "✘ Consider again. " : "✘ 다시 생각해보세요. ")) + sc.why;
+          };
+          opt.addEventListener("click", pick);
+          opt.addEventListener("keydown",(e)=>{
+            if(e.key==="Enter" || e.key===" "){ e.preventDefault(); pick(); }
+          });
+        });
+      });
+    }
+
+    /***********************
+     * EXPLORE: model toggles + lens
+     ***********************/
+    function bindExplore(){
+      const grid = $("#modelGrid");
+      if(grid){
+        grid.querySelectorAll(".model").forEach(m=>{
+          const toggle = ()=>{
+            const active = m.classList.toggle("active");
+            m.setAttribute("aria-pressed", active ? "true":"false");
+          };
+          m.addEventListener("click", toggle);
+          m.addEventListener("keydown",(e)=>{
+            if(e.key==="Enter" || e.key===" "){ e.preventDefault(); toggle(); }
+          });
+        });
+      }
+
+      const lens = $("#lens");
+      const out = $("#lensText");
+      if(lens && out){
+        const S = STR[lang].explore;
+        const update = ()=>{
+          const v = Number(lens.value);
+          localStorage.setItem("m12_lens", String(v));
+          // generate adaptive explanation
+          const leftWeight = Math.max(0, (60 - v)/60);
+          const rightWeight = Math.max(0, (v - 40)/60);
+
+          const emic = lang==="en"
+            ? "From inside faith: mission is obedience to Christ’s sending and love of neighbor—inviting people into reconciliation and formation."
+            : "내부(믿음) 관점: 선교는 그리스도의 파송에 대한 순종과 이웃 사랑—화해와 형성으로 초대함.";
+          const etic = lang==="en"
+            ? "From outside experience: mission can look like power-play, disrespect, or cultural export—especially where colonial harm is remembered."
+            : "외부(경험) 관점: 선교는 권력 행사/무례/문화 수출로 보일 수 있음(식민주의 상처의 기억).";
+          const bridge = lang==="en"
+            ? "Bridge practice: confess harms, listen first, refuse superiority, pursue justice/peace, and speak the gospel as participation in God’s self-giving love (missio Dei)."
+            : "다리 놓기: 상처 고백, 먼저 경청, 우월성 거부, 정의/평화 추구, 그리고 미시오 데이(하나님의 자기 내어줌 사랑 참여)로 복음을 말하기.";
+
+          out.innerHTML = `
+            <div class="small">
+              <p><b>${lang==="en" ? "Emic emphasis" : "에믹 강조"}</b> (${Math.round((1-rightWeight)*100)}%)<br>${emic}</p>
+              <p><b>${lang==="en" ? "Etic awareness" : "에틱 인식"}</b> (${Math.round((1-leftWeight)*100)}%)<br>${etic}</p>
+              <p><b>${lang==="en" ? "Bridge" : "브리지"}</b><br>${bridge}</p>
+            </div>
+          `;
+        };
+        lens.addEventListener("input", update);
+        update();
+      }
+    }
+
+    /***********************
+     * REFLECT: save/export/clear
+     ***********************/
+    function bindReflect(){
+      const saveBtn = $("#saveReflect");
+      const exportBtn = $("#exportReflect");
+      const clearBtn = $("#clearReflect");
+      const msg = $("#reflectMsg");
+      const exportBox = $("#exportBox");
+      const S = STR[lang].reflect;
+
+      function collect(){
+        const data = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+        S.fields.forEach(f=>{
+          const el = $(`#field_${f.key}`);
+          if(el) data[f.key] = el.value || "";
+        });
+        const checks = {};
+        document.querySelectorAll("input[type='checkbox'][data-ck]").forEach(c=>{
+          checks[c.dataset.ck] = c.checked;
+        });
+        data._checks = checks;
+        return data;
+      }
+
+      if(saveBtn){
+        saveBtn.addEventListener("click", ()=>{
+          const data = collect();
+          localStorage.setItem(LS_KEY, JSON.stringify(data));
+          if(msg) msg.textContent = STR[lang].ui.saved;
+        });
+      }
+      if(exportBtn){
+        exportBtn.addEventListener("click", ()=>{
+          const data = collect();
+          localStorage.setItem(LS_KEY, JSON.stringify(data));
+          const lines = [];
+          lines.push(lang==="en" ? "Mission 12 — Reflection (K→S→U→W→T)" : "선교 12 — 성찰(K→S→U→W→T)");
+          lines.push("—");
+          S.fields.forEach(f=>{
+            lines.push(`${f.key}: ${data[f.key] || ""}`.trim());
+            lines.push("");
+          });
+          lines.push(lang==="en" ? "Practices:" : "실천:");
+          Object.keys(data._checks || {}).forEach(k=>{
+            if(data._checks[k]) lines.push(`- ${S.practices[Number(k)]}`);
+          });
+          if(exportBox) exportBox.textContent = lines.join("\n");
+          if(msg) msg.textContent = STR[lang].ui.saved;
+        });
+      }
+      if(clearBtn){
+        clearBtn.addEventListener("click", ()=>{
+          localStorage.removeItem(LS_KEY);
+          if(msg) msg.textContent = STR[lang].ui.cleared;
+          render(); // re-render reflect panel
+        });
+      }
+    }
+
+    /***********************
+     * MAIN RENDER
+     ***********************/
+    function render(){
+      const left = $("#panelLeft");
+      if(!left) return;
+
+      if(tab==="learn") left.innerHTML = panelLearn();
+      if(tab==="explore") left.innerHTML = panelExplore();
+      if(tab==="practice") left.innerHTML = panelPractice();
+      if(tab==="reflect") left.innerHTML = panelReflect();
+      if(tab==="about") left.innerHTML = panelAbout();
+
+      // bind per tab
+      if(tab==="explore") bindExplore();
+      if(tab==="practice"){
+        renderQuiz();
+        renderScenarios();
+        $("#gradeBtn")?.addEventListener("click", gradeQuiz);
+        $("#retryBtn")?.addEventListener("click", retryQuiz);
+      }
+      if(tab==="reflect") bindReflect();
+    }
+
+    /***********************
+     * INIT
+     ***********************/
+    // events
+    $("#btnEN").addEventListener("click", ()=>setLang("en"));
+    $("#btnKO").addEventListener("click", ()=>setLang("ko"));
+    $("#btnReset").addEventListener("click", ()=>{
+      localStorage.removeItem("m12_lang");
+      localStorage.removeItem("m12_tab");
+      localStorage.removeItem("m12_lens");
+      localStorage.removeItem(LS_KEY);
+      lang = "en"; tab = "learn";
+      setLang("en"); setTab("learn");
+      retryQuiz();
+    });
+
+    document.querySelectorAll(".tab").forEach(b=>{
+      b.addEventListener("click", ()=>setTab(b.dataset.tab));
+    });
+
+    // initial shell + tab selection
+    setLang(lang);
+    setTab(tab);
+  </script>
+</body>
+</html>
